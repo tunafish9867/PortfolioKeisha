@@ -1,5 +1,5 @@
 .tools-section {
-  background: #d1bfb5;
+  background: #000;
   padding-block: 48px;
 }
 
@@ -7,7 +7,7 @@
   text-align: center;
   font-size: clamp(1.75rem, 3.5vw, 2.5rem);
   margin-bottom: 20px;
-  color: #6f07a8;
+  color: #FB5F05;
 }
 
 .tools-grid {
@@ -15,7 +15,7 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  color: #6f07a8;
+  color: #FB5F05;
 }
 
 .tool-chip {
@@ -23,7 +23,7 @@
   align-items: center;
   gap: 10px;
   padding: 10px 18px 10px 12px;
-  border: 1px solid #6f07a8;
+  border: 1px solid #FB5F05;
   border-radius: var(--radius-pill, 999px);
   font-size: 0.9rem;
   transition: border-color 0.2s ease, transform 0.2s ease;
