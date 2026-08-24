@@ -6,11 +6,10 @@ export const tools = [
   { name: 'Shopify', logo: 'projects/tools/shopify.png' },
   { name: 'QuickBooks', logo: 'projects/tools/quickbooks.png' },
   { name: 'Asana', logo: 'projects/tools/asana.svg' },
-  { name: 'Excel', logo: 'projects/tools/excel.webp' },
-  { name: 'Python', logo: 'projects/tools/python.webp' },
-  { name: 'R', logo: 'projects/tools/r.png' },
-  { name: 'React', logo: 'projects/tools/react.png' },
-  { name: 'Figma', logo: 'projects/tools/figma.png' },
+  { name: 'Excel', logo: 'projects/tools/excel.png' },
+  { name: 'Python', logo: 'projects/tools/python.png' },
+  { name: 'R', logo: 'projects/tools/r.webp' },
+  { name: 'Figma', logo: 'projects/tools/figma.webp' },
   { name: 'n8n', logo: 'projects/tools/n8n.png' },
 
 
