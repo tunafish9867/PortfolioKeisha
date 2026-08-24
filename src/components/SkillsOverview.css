@@ -1,0 +1,147 @@
+.skills-overview {
+  background: #FF6105;
+  padding-block: 48px;
+}
+
+.skills-scroller {
+  position: relative;
+}
+
+.skills-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 4px;
+  padding: 4px;
+  scrollbar-width: none;
+}
+
+.skills-track::-webkit-scrollbar {
+  display: none;
+}
+
+.skills-overview-card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+  display: block;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md, 10px);
+  text-decoration: none;
+  color: #000;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  
+}
+
+.skills-overview-card:hover {
+  border-color: #000;
+  transform: translateY(-4px);
+}
+
+.skills-overview-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 0;
+}
+
+.skills-overview-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.skills-overview-card:hover .skills-overview-thumb img {
+  transform: scale(1.05);
+}
+
+.skills-overview-card h3 {
+  font-size: 1rem;
+  margin: 0;
+  padding: 16px 18px;
+  text-align: center;
+  color: #000;
+}
+
+.skills-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface, #2a1d5c);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFB051;
+  cursor: pointer;
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.skills-arrow:hover:not(:disabled) {
+  border-color: var(--accent, #c9a2ff);
+}
+
+.skills-arrow:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skills-arrow-left {
+  left: -20px;
+}
+
+.skills-arrow-right {
+  right: -20px;
+}
+
+@media (max-width: 720px) {
+  .skills-arrow {
+    display: none;
+  }
+
+  .skills-overview-card {
+    flex: 0 0 78%;
+  }
+}
+
+.skills-overview-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+  color: #37216A;
+}
+.skills-overview-cta .btn-outline {
+  color: #000;
+  border-color: #000;
+}
+
+.skills-overview-cta .btn-outline:hover {
+  color: #c9a2ff;
+  border-color: #c9a2ff;
+}
+
+.skills-overview-heading {
+  margin-top: 20px;
+  text-align: center;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  margin-bottom: 8px;
+  color: #000
+}
+
+.skills-overview-intro {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 48px;
+  color: #000;
+  line-height: 1.6;
+  font-weight: 500;
+}
