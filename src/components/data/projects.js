@@ -10,6 +10,7 @@ export const projects = [
   {
     id: 'b2b-partner-lifecycle',
     title: 'B2B Partner Lifecycle, Discount & Renewal Automation Engine',
+    featured: true, // shown large at the top of the home page
     image: '/projects/b2b-partner-lifecycle/banner.jpg',
     techStack: ['Make.com', 'ClickUp API', 'QuickBooks Online API', 'OpenAI (AI routing agent)' ,'Google Docs API', 'Google Drive', 'Custom Webhooks', 'Gmail'],
     banner: '/projects/b2b-partner-lifecycle/banner.jpg',
@@ -73,9 +74,8 @@ export const projects = [
   {
     id: 'ghl-ordertime-paid-order-push',
     title: 'GoHighLevel to OrderTime Paid-Order Push',
-    // No images yet: the card and banner fall back to a generated cover.
-    // Add `image` and `banner` paths here once screenshots are ready.
-    coverIcons: ['invoice', 'push', 'search', 'push', 'ordertime'],
+    image: '/projects/ghl-ordertime-paid-order-push/banner.jpg',
+    banner: '/projects/ghl-ordertime-paid-order-push/banner.jpg',
     techStack: ['Make.com', 'GoHighLevel', 'OrderTime API', 'REST API', 'Webhooks'],
     description:
       'A live Make.com integration for a US vehicle-accessories manufacturer that turns paid GoHighLevel invoices and online-store purchases into OrderTime sales orders, so the team no longer re-keys paid orders by hand.',

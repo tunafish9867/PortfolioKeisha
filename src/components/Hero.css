@@ -1,99 +1,252 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 112px;
+}
+
+/* Soft orange light behind the portrait, plus a faint grid */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(600px circle at 78% 35%, rgba(255, 97, 5, 0.18), transparent 60%),
+    radial-gradient(500px circle at 10% 0%, rgba(255, 154, 77, 0.06), transparent 60%);
+}
+
+.hero-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
+}
+
 .hero-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 64px;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 72px;
   align-items: center;
 }
 
-@media (max-width: 860px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-}
-
-.hero-photo {
-  position: relative;
-  aspect-ratio: 1 / 1;
-}
-
-.hero-photo img {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  border: 4px solid var(--accent);
-}
-
-.hero-photo-blob {
-  position: absolute;
-  inset: -20px;
-  z-index: 0;
-  border-radius: 50%;
-  background: var(--accent-gradient);
-  opacity: 0.35;
-  filter: blur(20px);
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.2);
 }
 
 .hero-content h1 {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  margin-bottom: 20px;
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
 }
 
-.hero-content p {
-  max-width: 520px;
-  margin-bottom: 28px;
-}
-
-@media (max-width: 860px) {
-  .hero-content p {
-    margin-inline: auto;
-  }
-}
-
-.hero-info-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 24px;
-  margin-bottom: 28px;
-}
-
-.hero-info-card div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  overflow-wrap: anywhere;
-}
-
-.hero-info-card .label {
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.hero-info-card span:last-child,
-.hero-info-card a {
-  color: var(--text);
-}
-
-.hero-info-card a:hover {
-  color: var(--accent);
+.hero-lead {
+  max-width: 560px;
+  font-size: 1.1rem;
+  margin-bottom: 36px;
 }
 
 .hero-actions {
   display: flex;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 
-@media (max-width: 860px) {
-  .hero-actions {
-    justify-content: center;
+/* ---- Portrait and floating cards ---- */
+.hero-visual {
+  position: relative;
+  max-width: 440px;
+  justify-self: end;
+  width: 100%;
+}
+
+.hero-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg), 0 0 0 8px rgba(255, 255, 255, 0.02);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Orange wash at the bottom of the photo */
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 97, 5, 0.22), transparent 40%);
+  pointer-events: none;
+}
+
+.hero-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(22, 20, 28, 0.88);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.hero-float svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-float span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.hero-float strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.hero-float small {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.hero-float-top {
+  top: 28px;
+  left: -48px;
+}
+
+.hero-float-bottom {
+  bottom: 28px;
+  right: -32px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  animation-delay: -3s;
+}
+
+.hero-float-label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero-flow {
+  display: flex;
+  align-items: center;
+}
+
+.hero-flow-step {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+}
+
+.hero-flow-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  animation: heroNodePulse 2.4s ease-in-out infinite;
+}
+
+.hero-flow-node svg {
+  color: var(--text);
+}
+
+.hero-flow-wire {
+  display: block !important;
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  opacity: 0.6;
+}
+
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes heroNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 26, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 6px rgba(255, 107, 26, 0.18);
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .hero-visual {
+    justify-self: center;
+    max-width: 380px;
+  }
+
+  .hero-float-top {
+    left: -20px;
+  }
+
+  .hero-float-bottom {
+    right: -16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero {
+    padding: 32px 0 72px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+
+
+  .hero-visual {
+    max-width: 300px;
+  }
+
+  .hero-float-top {
+    left: -12px;
+    top: 16px;
+  }
+
+  .hero-float-bottom {
+    right: -12px;
+    bottom: 16px;
   }
 }

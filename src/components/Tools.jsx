@@ -4,17 +4,26 @@ import './Tools.css';
 export default function Tools() {
   return (
     <section className="section tools-section" id="tools">
-      <div className="container">
-        <h2 className="tools-heading">Tools I Work With</h2>
-
-        <div className="tools-grid">
-          {tools.map((tool) => (
-            <div className="tool-chip" key={tool.name}>
-              <img src={tool.logo} alt="" className="tool-logo" />
-              <span>{tool.name}</span>
-            </div>
-          ))}
+      <div className="container tools-layout">
+        <div className="tools-intro">
+          <span className="eyebrow">Stack</span>
+          <h2>Tools I work with</h2>
+          <p>
+            The platforms behind the automations: no-code builders, CRMs,
+            accounting and commerce tools, plus Python and R for analysis.
+          </p>
         </div>
+
+        <ul className="tools-grid">
+          {tools.map((tool) => (
+            <li className="tool-tile" key={tool.name}>
+              <span className="tool-logo-wrap">
+                <img src={`/${tool.logo.replace(/^\//, '')}`} alt="" className="tool-logo" loading="lazy" />
+              </span>
+              <span>{tool.name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

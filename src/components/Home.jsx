@@ -1,15 +1,17 @@
-import Hero from '../components/Hero';
-import SkillsOverview from './SkillOverview';
-import ProjectsOverview from './ProjectsOverview';
+import Hero from './Hero';
+import HomeProjects from './HomeProjects';
+import HomeSkills from './HomeSkills';
 import Tools from './Tools';
+import Contact from './Contact';
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <SkillsOverview />
-      <ProjectsOverview />
+      <HomeProjects />
+      <HomeSkills />
       <Tools />
+      <Contact />
     </>
   );
 }

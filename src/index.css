@@ -1,42 +1,55 @@
 /* ============================
    FONTS
+   Space Grotesk for headings (technical, a bit of character),
+   Inter for body copy (very readable at small sizes).
    ============================ */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 /* ============================
-   GLOBAL VARIABLES
-   Define colors/fonts once, reuse everywhere with var(--name)
+   DESIGN TOKENS
+   Change colors, fonts and spacing here; every component reads these.
    ============================ */
 :root {
-  --bg: #0e0b1a;
-  --bg-alt: #14101f;
-  --surface: #1a1626;
-  --surface-alt: #221c33;
+  /* Surfaces: near-black, slightly warm, to match the portrait backdrop */
+  --bg: #0b0a0f;
+  --bg-alt: #111016;
+  --surface: #16141c;
+  --surface-alt: #1e1b26;
   --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
 
-  --accent: #ff6b4a;
-  --accent-light: #ff9466;
-  --accent-gradient: linear-gradient(135deg, #ff6b4a, #ff9466);
-  --accent-bg: rgba(255, 107, 74, 0.14);
-  --accent-border: rgba(255, 107, 74, 0.45);
+  /* Brand orange (from the orange/black update) */
+  --accent: #ff6b1a;
+  --accent-light: #ff9a4d;
+  --accent-strong: #ff6105;
+  --accent-gradient: linear-gradient(135deg, #ff6105 0%, #ff9a4d 100%);
+  --accent-bg: rgba(255, 107, 26, 0.12);
+  --accent-border: rgba(255, 107, 26, 0.45);
+  --on-accent: #140904;
 
-  --text: #f5f3f7;
-  --text-muted: #a9a4b8;
-  --text-dim: #6f6a80;
+  /* Text */
+  --text: #f6f4f1;
+  --text-muted: #b0aab8;
+  --text-dim: #78727f;
 
-  --font-heading: 'Roboto', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
 
-  --radius-sm: 8px;
-  --radius-md: 16px;
+  --radius-sm: 10px;
+  --radius-md: 18px;
   --radius-lg: 28px;
   --radius-pill: 999px;
-  --max-width: 1160px;
+  --max-width: 1200px;
+  --nav-height: 72px;
+
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.5);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ============================
+   BASE
+   ============================ */
 * {
   margin: 0;
   padding: 0;
@@ -45,41 +58,24 @@
 
 html {
   scroll-behavior: smooth;
-}
-
-::selection {
-  background: var(--accent);
-  color: #1a0d08;
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-  }
+  scroll-padding-top: calc(var(--nav-height) + 24px);
 }
 
 body {
   background: var(--bg);
   color: var(--text-muted);
   font-family: var(--font-body);
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text);
-  line-height: 1.25;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 a {
@@ -102,7 +98,33 @@ ul {
   list-style: none;
 }
 
-/* Shared utility classes used across components */
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================
+   LAYOUT UTILITIES
+   ============================ */
 .container {
   max-width: var(--max-width);
   margin-inline: auto;
@@ -110,24 +132,50 @@ ul {
 }
 
 .section {
-  padding-block: 96px;
+  padding-block: 112px;
 }
 
 @media (max-width: 720px) {
   .section {
-    padding-block: 64px;
+    padding-block: 72px;
   }
 }
 
+/* Small label above a heading */
 .eyebrow {
-  display: inline-block;
-  padding: 6px 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-size: 0.8rem;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent-light);
+  font-size: 0.78rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   margin-bottom: 20px;
+}
+
+/* Section header: title on the left, optional action on the right */
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  max-width: 640px;
+}
+
+.section-head p {
+  margin-top: 12px;
+  max-width: 560px;
+  font-size: 1.05rem;
 }
 
 .section-heading {
@@ -146,49 +194,98 @@ ul {
   color: var(--accent);
 }
 
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================
+   BUTTONS
+   ============================ */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
+  min-height: 48px;
+  padding: 12px 26px;
   border-radius: var(--radius-pill);
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background 0.2s ease,
+    border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
 }
 
 .btn-primary {
   background: var(--accent-gradient);
-  color: #1a0d08;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(255, 107, 74, 0.35);
+  box-shadow: 0 10px 28px rgba(255, 97, 5, 0.35);
 }
 
 .btn-outline {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.02);
   color: var(--text);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
 }
 
 .btn-outline:hover {
   border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 0.88rem;
+}
+
+/* Text link with an arrow, e.g. "View all projects →" */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent-light);
+  transition: gap 0.2s var(--ease), color 0.2s ease;
+}
+
+.link-arrow:hover {
+  gap: 10px;
   color: var(--accent);
 }
 
 /* Shared page header used by the Projects and Skills pages */
 .page-header {
-  max-width: 680px;
+  max-width: 720px;
   margin-bottom: 48px;
 }
 
 .page-header h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  margin-bottom: 12px;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  margin-bottom: 14px;
 }
 
 .page-header p {
-  font-size: 1.05rem;
+  font-size: 1.1rem;
+}
+
+/* Inner pages sit closer to the navbar than home-page sections */
+.projects.section,
+.skills-page.section {
+  padding-top: 56px;
 }

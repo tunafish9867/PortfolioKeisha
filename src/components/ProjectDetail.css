@@ -22,7 +22,7 @@
   width: 100%;
   aspect-ratio: 16 / 5;
   max-height: 440px;
-  margin-top: -56px;
+  margin-top: calc(-1 * var(--nav-height));
   overflow: hidden;
 }
 

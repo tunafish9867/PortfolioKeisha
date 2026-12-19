@@ -1,58 +1,81 @@
+/* Full-width bar that turns solid and blurred once you scroll */
 .navbar-wrapper {
   position: sticky;
-  top: 16px;
+  top: 0;
   z-index: 50;
-  padding-inline: 24px;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.navbar-wrapper.is-scrolled {
+  background: rgba(11, 10, 15, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--border);
 }
 
 .navbar {
-  backdrop-filter: blur(12px);
+  height: var(--nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  background: rgba(26, 22, 38, 0.85);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill);
-  padding: 10px 12px 10px 20px;
-  box-shadow: var(--shadow);
 }
 
 .navbar-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
+  gap: 12px;
   color: var(--text);
 }
 
 .logo-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 12px;
   background: var(--accent-gradient);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
-  color: #1a0d08;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--on-accent);
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.logo-text small {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--text-dim);
 }
 
 .nav-links {
   display: flex;
-  gap: 8px;
-  flex: 1;
-  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .nav-links a {
-  position: relative;
   display: inline-block;
-  padding: 6px 14px;
+  padding: 8px 18px;
   border-radius: var(--radius-pill);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   color: var(--text-muted);
   transition: color 0.2s ease, background 0.2s ease;
 }
@@ -62,14 +85,12 @@
 }
 
 .nav-links a.active {
-  color: var(--accent);
-  background: var(--accent-bg);
+  color: var(--text);
+  background: var(--surface-alt);
 }
 
-.navbar-cta {
-  padding: 10px 22px;
-  font-size: 0.9rem;
-  white-space: nowrap;
+.nav-cta-mobile {
+  display: none;
 }
 
 .navbar-toggle {
@@ -77,9 +98,11 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
   background: transparent;
+  border-radius: var(--radius-sm);
 }
 
 .navbar-toggle span {
@@ -90,19 +113,27 @@
 }
 
 @media (max-width: 860px) {
+  .navbar-cta {
+    display: none;
+  }
+
+  .navbar-toggle {
+    display: flex;
+  }
+
   .nav-links {
     position: absolute;
-    top: calc(100% + 12px);
-    left: 0;
-    right: 0;
+    top: calc(var(--nav-height) - 4px);
+    left: 16px;
+    right: 16px;
     flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px;
     border-radius: var(--radius-md);
-    padding: 24px;
-    box-shadow: var(--shadow);
+    background: var(--surface);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
     opacity: 0;
     pointer-events: none;
     transform: translateY(-8px);
@@ -115,12 +146,21 @@
     transform: translateY(0);
   }
 
-  .navbar-cta {
-    display: none;
+  .nav-links a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
   }
 
-  .navbar-toggle {
+  .nav-cta-mobile {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .nav-cta-mobile .btn {
     display: flex;
+    width: 100%;
+    color: var(--on-accent);
   }
 
   .navbar-toggle.open span:nth-child(1) {
@@ -131,5 +171,11 @@
   }
   .navbar-toggle.open span:nth-child(3) {
     transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 420px) {
+  .logo-text small {
+    display: none;
   }
 }
