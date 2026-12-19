@@ -1,7 +1,21 @@
 .urban-policy {
-  background: var(--bg-dark, #201446);
-  color: #fff;
+  background: var(--bg);
+  color: var(--text-muted);
   padding: 64px 0 96px;
+}
+
+.urban-policy .back-link {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.urban-policy .back-link:hover {
+  color: var(--accent);
 }
 
 .up-description {

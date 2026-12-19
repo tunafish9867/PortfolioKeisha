@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Hero.css';
 import heroImg from '../assets/DSCF2751.JPG';
 
@@ -29,7 +30,7 @@ export default function Hero() {
             </div>
             <div>
               <span className="label">Email</span>
-              <span>keishalorejo@gmail.com</span>
+              <a href="mailto:keishalorejo@gmail.com">keishalorejo@gmail.com</a>
             </div>
             <div>
               <span className="label">Based in</span>
@@ -39,7 +40,7 @@ export default function Hero() {
 
           <div className="hero-actions">
             <a href="/Keisha_Lorejo_Resume.pdf" download="Keisha_Lorejo_Resume.pdf" className="btn btn-primary">Download resume</a>
-            <a href="/projects" className="btn btn-outline">Check My Work</a>
+            <Link to="/projects" className="btn btn-outline">Check My Work</Link>
           </div>
         </div>
       </div>

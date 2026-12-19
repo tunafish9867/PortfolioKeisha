@@ -41,7 +41,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent, #c9a2ff);
+  background: var(--accent);
   animation: stepDotTravel 3s ease-in-out infinite;
 }
 
@@ -74,7 +74,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent, #c9a2ff);
+  background: var(--accent);
   offset-anchor: 50% 50%;
   offset-rotate: 0deg;
   animation: stepFanTravel 3s ease-in-out infinite;
@@ -108,8 +108,8 @@
   }
   9%,
   34% {
-    background: rgba(201, 162, 255, 0.18);
-    border-color: var(--accent, #c9a2ff);
+    background: var(--accent-bg);
+    border-color: var(--accent);
     color: #fff;
   }
   28%,
@@ -152,8 +152,8 @@
 @media (prefers-reduced-motion: reduce) {
   .step-anim-node {
     animation: none;
-    background: rgba(201, 162, 255, 0.18);
-    border-color: var(--accent, #c9a2ff);
+    background: var(--accent-bg);
+    border-color: var(--accent);
     color: #fff;
   }
 

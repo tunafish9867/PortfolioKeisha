@@ -5,6 +5,12 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease);
+}
+
+.skill-row:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-3px);
 }
 
 .skill-row-image {

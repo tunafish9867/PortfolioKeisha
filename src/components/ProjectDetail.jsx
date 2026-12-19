@@ -1,33 +1,42 @@
 import { useParams, Link } from 'react-router-dom';
+import { IconArrowLeft, IconArrowRight, IconTarget } from '@tabler/icons-react';
 import { projects } from './data/projects';
 import StepAnimation from './StepAnimation';
+import ProjectCover from './ProjectCover';
 import './ProjectDetail.css';
 
 export default function ProjectDetail() {
   const { id } = useParams();
-  const project = projects.find((p) => p.id === id);
+  const index = projects.findIndex((p) => p.id === id);
+  const project = projects[index];
 
   if (!project) {
     return (
-      <section className="section container">
-        <p>Project not found.</p>
+      <section className="section container project-missing">
+        <h1>Project not found</h1>
+        <p>That project may have been moved or renamed.</p>
         <Link to="/projects" className="btn btn-outline">
-          Back to Projects
+          <IconArrowLeft size={18} /> Back to Projects
         </Link>
       </section>
     );
   }
 
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+
   return (
     <article className="project-detail">
-      {/* Full-width banner image */}
       <div className="project-banner">
-        <img src={project.banner} alt={project.title} />
+        <ProjectCover project={project} src={project.banner} size="banner" />
       </div>
 
-      {/* Title / tech stack / description block */}
-      <div className="project-intro">
+      <header className="project-intro">
         <div className="container">
+          <Link to="/projects" className="back-link">
+            <IconArrowLeft size={16} /> All projects
+          </Link>
+
           <h1>{project.title}</h1>
 
           <div className="project-tags centered">
@@ -40,18 +49,17 @@ export default function ProjectDetail() {
 
           <p className="project-description">{project.description}</p>
         </div>
-      </div>
+      </header>
 
       {project.type === 'gallery' ? (
-        /* Gallery-style project: website screenshots shown in a browser frame */
         <div className="project-gallery-section">
           <div className="container">
             <div className="project-gallery-grid">
-              {project.images.map((image, index) => {
+              {project.images.map((image, i) => {
                 const src = typeof image === 'string' ? image : image.src;
                 const label = typeof image === 'string' ? null : image.label;
                 return (
-                  <div className="browser-frame" key={index}>
+                  <div className="browser-frame" key={i}>
                     <div className="browser-frame-bar">
                       <span className="browser-dot browser-dot-red" />
                       <span className="browser-dot browser-dot-yellow" />
@@ -62,7 +70,7 @@ export default function ProjectDetail() {
                     </div>
                     <div className="browser-frame-viewport">
                       <a href={src} target="_blank" rel="noopener noreferrer">
-                        <img src={src} alt={`${project.title} screenshot ${index + 1}`} />
+                        <img src={src} alt={`${project.title} screenshot ${i + 1}`} />
                       </a>
                     </div>
                   </div>
@@ -77,14 +85,14 @@ export default function ProjectDetail() {
         </div>
       ) : (
         <>
-          {/* Steps */}
-          <div className="project-steps">
+          <section className="project-steps">
             <div className="container">
-              <h2 className="section-heading">How The Workflow Works</h2>
+              <span className="eyebrow">Process</span>
+              <h2 className="detail-heading">How the workflow works</h2>
 
-              <div className="steps-list">
-                {project.steps.map((step, index) => (
-                  <div className="step-row" key={index}>
+              <ol className="steps-list">
+                {project.steps.map((step, i) => (
+                  <li className="step-row" key={i}>
                     <div className="step-image">
                       {step.anim ? (
                         <StepAnimation
@@ -96,43 +104,53 @@ export default function ProjectDetail() {
                       )}
                     </div>
                     <div className="step-description">
+                      <span className="step-number">
+                        Step {String(i + 1).padStart(2, '0')}
+                      </span>
                       <h3>{step.title}</h3>
                       <p>{step.description}</p>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
             </div>
-          </div>
+          </section>
 
-          {/* Results */}
-          <div className="project-results-section">
+          <section className="project-results-section">
             <div className="container">
-              <h2 className="section-heading">Results</h2>
+              <span className="eyebrow">Impact</span>
+              <h2 className="detail-heading">Results</h2>
 
               <div className="results-grid">
                 {project.results.map((result) => (
                   <div className="result-card" key={result.title}>
-                    <svg
-                      className="result-icon"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                    >
-                      <circle cx="12" cy="12" r="9" />
-                      <circle cx="12" cy="12" r="5" />
-                      <circle cx="12" cy="12" r="1" />
-                    </svg>
+                    <span className="result-icon">
+                      <IconTarget size={22} stroke={1.8} />
+                    </span>
                     <h3>{result.title}</h3>
                     <p>{result.description}</p>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          </section>
         </>
       )}
+
+      <nav className="project-pager container" aria-label="More projects">
+        <Link to={`/projects/${prev.id}`} className="pager-link">
+          <span className="pager-label">
+            <IconArrowLeft size={16} /> Previous
+          </span>
+          <span className="pager-title">{prev.title}</span>
+        </Link>
+        <Link to={`/projects/${next.id}`} className="pager-link pager-next">
+          <span className="pager-label">
+            Next <IconArrowRight size={16} />
+          </span>
+          <span className="pager-title">{next.title}</span>
+        </Link>
+      </nav>
     </article>
   );
 }

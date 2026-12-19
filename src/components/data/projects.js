@@ -71,6 +71,74 @@ export const projects = [
     ],
   },
   {
+    id: 'ghl-ordertime-paid-order-push',
+    title: 'GoHighLevel to OrderTime Paid-Order Push',
+    // No images yet: the card and banner fall back to a generated cover.
+    // Add `image` and `banner` paths here once screenshots are ready.
+    coverIcons: ['invoice', 'push', 'search', 'push', 'ordertime'],
+    techStack: ['Make.com', 'GoHighLevel', 'OrderTime API', 'REST API', 'Webhooks'],
+    description:
+      'A live Make.com integration for a US vehicle-accessories manufacturer that turns paid GoHighLevel invoices and online-store purchases into OrderTime sales orders, so the team no longer re-keys paid orders by hand.',
+    steps: [
+      {
+        anim: { variant: 'linear', nodes: ['invoice', 'webhook'] },
+        title: 'Triggered by Payment, Not by Pipeline',
+        description:
+          'A GHL workflow fires when an invoice becomes Paid or Partially Paid. It watches invoice status rather than opportunity stage, because the team often creates invoices without linking them to an opportunity. Creating or editing an invoice on its own never touches OrderTime.',
+      },
+      {
+        anim: { variant: 'merge', nodes: ['email', 'email', 'building', 'search', 'renew'] },
+        title: 'Customer Matching Cascade',
+        description:
+          'The scenario looks for the customer in OrderTime by billing email, then shipping email, then company name, then full name (exact match first, then contains), so existing customers are reused instead of duplicated.',
+      },
+      {
+        anim: { variant: 'branch', nodes: ['search', 'renew', 'pencil'] },
+        title: 'Create the Customer if Missing',
+        description:
+          'If nothing matches, a new OrderTime customer is created from the GHL contact before the order is built.',
+      },
+      {
+        anim: { variant: 'linear', nodes: ['invoice', 'push', 'ordertime'] },
+        title: 'Sales Order Built in OrderTime',
+        description:
+          'A sales order is created with the line items and parts, quote number, contact details and shipping address. The address comes from the contact’s standard address fields, since those are what appear on GHL invoices.',
+      },
+      {
+        anim: { variant: 'branch', nodes: ['invoice', 'clip', 'tools'] },
+        title: 'Working Around Platform Limits',
+        description:
+          'OrderTime rejects negative prices on regular items, so negative invoice lines from change orders are mapped to OrderTime’s existing “Discount” item and the order still posts cleanly.',
+      },
+      {
+        anim: { variant: 'linear', nodes: ['cart', 'push', 'ordertime'] },
+        title: 'Store Orders Covered Too',
+        description:
+          'A separate flow pushes GHL online-store purchases into OrderTime as sales orders on payment, running alongside a shipping-notification automation for purchasing and the office.',
+      },
+      {
+        anim: { variant: 'branch', nodes: ['ordertime', 'notify', 'notify', 'notify'] },
+        title: 'The Right People Notified',
+        description:
+          'Each pushed order alerts sales and the owner, the bookkeeper, and purchasing/inventory, so everyone downstream knows a paid order is ready to fulfill.',
+      },
+    ],
+    results: [
+      {
+        title: 'No More Re-Keying Paid Orders',
+        description: 'Paid invoices and store purchases reach OrderTime automatically instead of being typed in by hand.',
+      },
+      {
+        title: 'One-Way by Design',
+        description: 'This push is the only write from GHL to OrderTime. Items, inventory and pricing stay owned by OrderTime and never get overwritten.',
+      },
+      {
+        title: 'No Duplicate Customers',
+        description: 'The four-step matching cascade reuses existing OrderTime customers before ever creating a new one.',
+      },
+    ],
+  },
+  {
     id: 'ghl-product-updates-via-api',
     title: 'GoHighLevel Product Pricing Sync via API',
     image: '/projects/ghl-product-updates/banner.jpg',

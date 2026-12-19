@@ -1,5 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { cityGovernanceData, ordinanceThemes, totalOrdinances, totalCities, totalTopics } from './data/cityGovernanceData';
+import { Link } from 'react-router-dom';
+import { IconArrowLeft } from '@tabler/icons-react';
 import './UrbanPolicyProject.css';
 
 const sortedByIndex = [...cityGovernanceData].sort((a, b) => b.egovIndex - a.egovIndex);
@@ -8,6 +10,9 @@ export default function UrbanPolicyProject() {
   return (
     <article className="urban-policy">
       <div className="container">
+        <Link to="/projects" className="back-link">
+          <IconArrowLeft size={16} /> All projects
+        </Link>
         <span className="eyebrow">Research Project</span>
         <h1>City-to-City Learning Through Urban Policy Analysis</h1>
 
@@ -56,7 +61,7 @@ export default function UrbanPolicyProject() {
               <XAxis dataKey="city" angle={-40} textAnchor="end" interval={0} tick={{ fill: '#ffffffaa', fontSize: 12 }} />
               <YAxis yAxisId="left" tick={{ fill: '#ffffffaa', fontSize: 12 }} label={{ value: 'E-Gov Index', angle: -90, position: 'insideLeft', fill: '#ffffffaa' }} />
               <YAxis yAxisId="right" orientation="right" tick={{ fill: '#ffffffaa', fontSize: 12 }} label={{ value: 'CMCI Score', angle: 90, position: 'insideRight', fill: '#ffffffaa' }} />
-              <Tooltip contentStyle={{ background: '#201446', border: '1px solid rgba(255,255,255,0.3)' }} labelStyle={{ color: '#fff' }} />
+              <Tooltip contentStyle={{ background: '#1a1626', border: '1px solid rgba(255,255,255,0.3)' }} labelStyle={{ color: '#fff' }} />
               <Legend wrapperStyle={{ color: '#ffffffaa' }} />
               <Bar yAxisId="left" dataKey="egovIndex" name="E-Governance Index" fill="#5dcaa5" radius={[4, 4, 0, 0]} />
               <Bar yAxisId="right" dataKey="cmciScore" name="CMCI Score" fill="#7f77dd" radius={[4, 4, 0, 0]} />
@@ -72,7 +77,7 @@ export default function UrbanPolicyProject() {
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" />
               <XAxis type="number" tick={{ fill: '#ffffffaa', fontSize: 12 }} allowDecimals={false} />
               <YAxis type="category" dataKey="theme" width={220} tick={{ fill: '#ffffffcc', fontSize: 12 }} />
-              <Tooltip contentStyle={{ background: '#201446', border: '1px solid rgba(255,255,255,0.3)' }} labelStyle={{ color: '#fff' }} />
+              <Tooltip contentStyle={{ background: '#1a1626', border: '1px solid rgba(255,255,255,0.3)' }} labelStyle={{ color: '#fff' }} />
               <Bar dataKey="count" name="Ordinance count" fill="#5dcaa5" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>

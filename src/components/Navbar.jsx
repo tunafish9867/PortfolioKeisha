@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import './Navbar.css';
 
 const NAV_LINKS = [
@@ -23,9 +23,13 @@ export default function Navbar() {
           {NAV_LINKS.map((link) =>
             link.type === 'route' ? (
               <li key={link.to}>
-                <Link to={link.to} onClick={() => setIsOpen(false)}>
+                <NavLink
+                  to={link.to}
+                  end={link.to === '/'}
+                  onClick={() => setIsOpen(false)}
+                >
                   {link.label}
-                </Link>
+                </NavLink>
               </li>
             ) : (
               <li key={link.to}>
@@ -40,6 +44,7 @@ export default function Navbar() {
         <button
           className={`navbar-toggle ${isOpen ? 'open' : ''}`}
           aria-label="Toggle menu"
+          aria-expanded={isOpen}
           onClick={() => setIsOpen((prev) => !prev)}
         >
           <span />

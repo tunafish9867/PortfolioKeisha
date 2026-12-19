@@ -77,8 +77,13 @@
   font-weight: 600;
 }
 
-.hero-info-card span:last-child {
+.hero-info-card span:last-child,
+.hero-info-card a {
   color: var(--text);
+}
+
+.hero-info-card a:hover {
+  color: var(--accent);
 }
 
 .hero-actions {

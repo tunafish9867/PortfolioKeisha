@@ -1,49 +1,6 @@
 import { Fragment } from 'react';
-import {
-  IconBuildingStore,
-  IconHandClick,
-  IconPencil,
-  IconTools,
-  IconPencilCheck,
-  IconBuildings,
-  IconCarCrane,
-  IconClipboardText,
-  IconTextScanAi,
-  IconMailForward,
-  IconCalendarBolt,
-  IconFilter2Code,
-  IconBusinessplan,
-  IconCheck,
-  IconX,
-  IconArchive,
-  IconTableAlias,
-  IconAdjustmentsCog
-} from '@tabler/icons-react';
+import { ICONS, FallbackIcon } from './icons';
 import './StepAnimation.css';
-
-/* Map the plain strings used in projects.js to real icon components,
-   so the data file stays free of imports. */
-const ICONS = {
-  clicking: IconHandClick,
-  store: IconBuildingStore,
-  pencil: IconPencil,
-  tools: IconTools,
-  pencil2: IconPencilCheck,
-  building: IconBuildings,
-  crane: IconCarCrane,
-  clip: IconClipboardText,
-  ai: IconTextScanAi,
-  email: IconMailForward,
-  remind: IconCalendarBolt,
-  subscenario: IconFilter2Code,
-  qb: IconBusinessplan,
-  renew: IconCheck,
-  notrenew: IconX,
-  record: IconArchive,
-  sheets: IconTableAlias,
-  system: IconAdjustmentsCog
-
-};
 
 /* Every variant shares one cycle length so steps stay in sync down the page.
    The active sequence occupies the first half of the cycle; the rest is the
@@ -60,7 +17,7 @@ const GAP = 12;
 const FAN_W = 72;
 
 function Node({ name, delay }) {
-  const Icon = ICONS[name] || IconCircleCheck;
+  const Icon = ICONS[name] || FallbackIcon;
   return (
     <div
       className="step-anim-node"

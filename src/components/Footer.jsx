@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 function Footer() {
@@ -17,10 +18,10 @@ function Footer() {
         <div className="footer-col">
           <h4>Navigation</h4>
           <ul>
-            <li><a href="/#">Home</a></li>
-            <li><a href="/#projects">Projects</a></li>
-            <li><a href="/skills">Skills</a></li>
-            <li><a href="/#contact">Contact</a></li>
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/projects">Projects</Link></li>
+            <li><Link to="/skills">Skills</Link></li>
+            <li><a href="mailto:keishalorejo@gmail.com">Email me</a></li>
           </ul>
         </div>
 
@@ -28,12 +29,16 @@ function Footer() {
           <h4>Contact</h4>
           <ul>
             <li>09474878010</li>
-            <li>keishalorejo@gmail.com</li>
+            <li><a href="mailto:keishalorejo@gmail.com">keishalorejo@gmail.com</a></li>
             <li>Davao City, Philippines</li>
           </ul>
         </div>
       </div>
 
+      <div className="container footer-bottom">
+        <span>© {year} Keisha Lorejo</span>
+        <span>Automation &amp; AI Systems Specialist</span>
+      </div>
     </footer>
   );
 }
