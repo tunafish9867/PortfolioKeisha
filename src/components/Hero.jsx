@@ -1,51 +1,25 @@
 import { Link } from 'react-router-dom';
-import { IconArrowRight, IconDownload, IconMapPin, IconSchool } from '@tabler/icons-react';
 import portrait from '../assets/keisha-portrait.jpg';
-import { ICONS } from './icons';
 import './Hero.css';
 
-const FLOW = ['ghl', 'webhook', 'ordertime'];
+const WORKS_WITH = ['Make.com', 'GoHighLevel', 'ClickUp', 'QuickBooks', 'OrderTime', 'Shopify'];
+const INDUSTRIES = ['Real estate', 'Mortgage', 'Manufacturing', 'E-commerce'];
 
 export default function Hero() {
   return (
     <section id="about" className="hero">
-      <div className="hero-glow" aria-hidden="true" />
-
-      <div className="container hero-grid">
-        <div className="hero-content">
-          <span className="eyebrow">
-            <span className="eyebrow-dot" /> Automation &amp; AI Systems Specialist
-          </span>
-
-          <h1>
-            I turn broken workflows into systems that{' '}
-            <span className="text-gradient">just run themselves.</span>
-          </h1>
-
-          <p className="hero-lead">
-            I design and deploy integrations across Make.com, GoHighLevel,
-            ClickUp, Shopify and OrderTime, combining REST APIs, webhooks and
-            AI-driven data parsing to remove manual work for real estate,
-            mortgage, manufacturing and e-commerce teams.
-          </p>
-
-          <div className="hero-actions">
-            <Link to="/projects" className="btn btn-primary">
-              View my work <IconArrowRight size={18} />
-            </Link>
-            <a
-              href="/Keisha_Lorejo_Resume.pdf"
-              download="Keisha_Lorejo_Resume.pdf"
-              className="btn btn-outline"
-            >
-              <IconDownload size={18} /> Download resume
-            </a>
-          </div>
-
+      <div className="container">
+        <div className="hero-masthead">
+          <span>Portfolio</span>
+          <span>Davao City, Philippines</span>
         </div>
 
-        <div className="hero-visual">
-          <div className="hero-photo">
+        <div className="hero-main">
+          <h1>
+            I turn broken workflows into systems that just run themselves<span className="hero-period">.</span>
+          </h1>
+
+          <figure className="hero-figure">
             <img
               src={portrait}
               alt="Portrait of Keisha Lorejo"
@@ -53,33 +27,39 @@ export default function Hero() {
               height="1200"
               fetchPriority="high"
             />
-          </div>
+            <figcaption>Keisha Lorejo, BS Applied Mathematics</figcaption>
+          </figure>
+        </div>
 
-          <div className="hero-float hero-float-top">
-            <IconSchool size={18} />
-            <span>
-              <strong>BS Applied Mathematics</strong>
-              <small>Data-minded automation</small>
-            </span>
-          </div>
+        <div className="hero-index">
+          <p className="hero-lead">
+            I design and build integrations that move data between the tools a
+            business already uses, with REST APIs, webhooks and AI parsing, so
+            nobody has to copy it by hand.
+          </p>
 
-          <div className="hero-float hero-float-bottom">
-            <div className="hero-flow" aria-hidden="true">
-              {FLOW.map((name, i) => {
-                const Icon = ICONS[name];
-                return (
-                  <span key={name} className="hero-flow-step">
-                    <span className="hero-flow-node" style={{ animationDelay: `${i * 0.4}s` }}>
-                      <Icon size={16} stroke={1.8} />
-                    </span>
-                    {i < FLOW.length - 1 && <span className="hero-flow-wire" />}
-                  </span>
-                );
-              })}
+          <dl className="hero-facts">
+            <div>
+              <dt>Works with</dt>
+              <dd>{WORKS_WITH.join(', ')}</dd>
             </div>
-            <span className="hero-float-label">
-              <IconMapPin size={14} /> Davao City, Philippines
-            </span>
+            <div>
+              <dt>Built for</dt>
+              <dd>{INDUSTRIES.join(', ')}</dd>
+            </div>
+          </dl>
+
+          <div className="hero-links">
+            <Link to="/projects" className="hero-link hero-link-primary">
+              See the work <span aria-hidden="true">→</span>
+            </Link>
+            <a
+              href="/Keisha_Lorejo_Resume.pdf"
+              download="Keisha_Lorejo_Resume.pdf"
+              className="hero-link"
+            >
+              Résumé (PDF) <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
       </div>
