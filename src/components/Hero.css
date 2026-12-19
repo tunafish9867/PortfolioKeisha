@@ -1,169 +1,252 @@
-/* Editorial hero: type and the photo do the work, no effects.
-   Orange appears only in the headline's full stop and the main link. */
-
 .hero {
-  padding: 40px 0 8px;
+  position: relative;
+  overflow: hidden;
+  padding: 56px 0 112px;
 }
 
-/* Thin top line, like a magazine masthead */
-.hero-masthead {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border-strong);
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-dim);
+/* Soft orange light behind the portrait, plus a faint grid */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(600px circle at 78% 35%, rgba(255, 97, 5, 0.18), transparent 60%),
+    radial-gradient(500px circle at 10% 0%, rgba(255, 154, 77, 0.06), transparent 60%);
 }
 
-.hero-masthead span:first-child {
-  color: var(--text);
-  font-weight: 600;
+.hero-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
 }
 
-.hero-main {
+.hero-grid {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 56px;
-  align-items: end;
-  padding: 64px 0 56px;
-  border-bottom: 1px solid var(--border-strong);
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 72px;
+  align-items: center;
 }
 
-.hero-main h1 {
-  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
-  font-weight: 500;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
-  max-width: 13ch;
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(255, 107, 26, 0.2);
 }
 
-.hero-period {
-  color: var(--accent);
-}
-
-.hero-figure img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  filter: grayscale(0.15);
-}
-
-.hero-figure figcaption {
-  margin-top: 10px;
-  font-size: 0.8rem;
-  color: var(--text-dim);
-}
-
-/* Three columns under the rule: intro, facts, links */
-.hero-index {
-  display: grid;
-  grid-template-columns: 1.3fr 1.2fr auto;
-  gap: 48px;
-  padding-top: 28px;
+.hero-content h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
 }
 
 .hero-lead {
-  font-size: 1.05rem;
-  color: var(--text);
-  max-width: 440px;
+  max-width: 560px;
+  font-size: 1.1rem;
+  margin-bottom: 36px;
 }
 
-.hero-facts {
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---- Portrait and floating cards ---- */
+.hero-visual {
+  position: relative;
+  max-width: 440px;
+  justify-self: end;
+  width: 100%;
+}
+
+.hero-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-lg), 0 0 0 8px rgba(255, 255, 255, 0.02);
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Orange wash at the bottom of the photo */
+.hero-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 97, 5, 0.22), transparent 40%);
+  pointer-events: none;
+}
+
+.hero-float {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(22, 20, 28, 0.88);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  animation: heroFloat 6s ease-in-out infinite;
+}
+
+.hero-float svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.hero-float span {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  line-height: 1.3;
 }
 
-.hero-facts dt {
+.hero-float strong {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.hero-float small {
   font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--text-dim);
-  margin-bottom: 2px;
 }
 
-.hero-facts dd {
-  font-size: 0.95rem;
+.hero-float-top {
+  top: 28px;
+  left: -48px;
 }
 
-.hero-links {
-  display: flex;
+.hero-float-bottom {
+  bottom: 28px;
+  right: -32px;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
+  animation-delay: -3s;
 }
 
-.hero-link {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--border-strong);
-  font-weight: 600;
+.hero-float-label {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero-flow {
+  display: flex;
+  align-items: center;
+}
+
+.hero-flow-step {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+}
+
+.hero-flow-node {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-bg);
+  animation: heroNodePulse 2.4s ease-in-out infinite;
+}
+
+.hero-flow-node svg {
   color: var(--text);
-  white-space: nowrap;
-  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.hero-link:hover {
-  border-color: currentColor;
+.hero-flow-wire {
+  display: block !important;
+  width: 22px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
+  opacity: 0.6;
 }
 
-.hero-link-primary {
-  color: var(--accent);
-  border-color: var(--accent-border);
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
-.hero-link span {
-  transition: transform 0.2s var(--ease);
-}
-
-.hero-link:hover span {
-  transform: translateX(3px);
-}
-
-.hero-link:last-child:hover span {
-  transform: translateY(2px);
+@keyframes heroNodePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 26, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 6px rgba(255, 107, 26, 0.18);
+  }
 }
 
 @media (max-width: 960px) {
-  .hero-main {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 32px;
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
   }
 
-  .hero-index {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+  .hero-visual {
+    justify-self: center;
+    max-width: 380px;
   }
 
-  .hero-links {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    gap: 28px;
+  .hero-float-top {
+    left: -20px;
+  }
+
+  .hero-float-bottom {
+    right: -16px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 520px) {
   .hero {
-    padding: 24px 0 0;
+    padding: 32px 0 72px;
   }
 
-  .hero-main {
-    grid-template-columns: 1fr;
-    padding: 40px 0 36px;
+  .hero-actions .btn {
+    flex: 1 1 100%;
   }
 
-  .hero-figure {
-    max-width: 260px;
+
+  .hero-visual {
+    max-width: 300px;
   }
 
-  .hero-index {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  .hero-float-top {
+    left: -12px;
+    top: 16px;
+  }
+
+  .hero-float-bottom {
+    right: -12px;
+    bottom: 16px;
   }
 }
